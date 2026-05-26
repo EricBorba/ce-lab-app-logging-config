@@ -1,0 +1,43 @@
+[
+  {
+    "port": 5000,
+    "event": "application_started",
+    "timestamp": "2026-05-26T07:36:41.273803Z",
+    "level": "info"
+  },
+  {
+    "correlation_id": "03ebe574-d074-46cd-9b08-adeca0566cc9",
+    "path": "/",
+    "method": "GET",
+    "ip": "127.0.0.1",
+    "event": "request_received",
+    "timestamp": "2026-05-26T07:37:29.159914Z",
+    "level": "info"
+  },
+  {
+    "status": "healthy",
+    "event": "health_check",
+    "timestamp": "2026-05-26T07:37:29.174869Z",
+    "level": "info"
+  },
+  {
+    "correlation_id": "f24d4ec8-703d-472f-91c8-1d2846184525",
+    "order_id": "ord-a42bb5ae",
+    "amount": 99.99,
+    "items": 3,
+    "user_id": "user-123",
+    "event": "order_created",
+    "timestamp": "2026-05-26T07:37:29.189130Z",
+    "level": "info"
+  },
+  {
+    "correlation_id": "572772c4-b246-4734-baa1-e278d772f17a",
+    "order_id": "ord-ecbb0115",
+    "amount": 99.99,
+    "items": 3,
+    "user_id": "user-123",
+    "event": "order_created",
+    "timestamp": "2026-05-26T07:37:43.989676Z",
+    "level": "info"
+  }
+]

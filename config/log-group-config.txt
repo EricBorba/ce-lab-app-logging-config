@@ -1,0 +1,24 @@
+Log Group Configuration
+=======================
+
+Log Group Name : /aws/application/api
+Region         : us-east-1
+Log Group ARN  : arn:aws:logs:us-east-1:871939031886:log-group:/aws/application/api
+Log Group Class: STANDARD
+Retention      : 30 days
+Stored Bytes   : 14637
+
+Log Streams
+-----------
+i-0e4de893b42283cce   (primary instance)
+i-09cbc380b2480f30    (secondary instance)
+
+Commands used to verify
+-----------------------
+aws logs describe-log-groups
+aws logs describe-log-streams --log-group-name /aws/application/api
+aws logs get-log-events \
+  --log-group-name /aws/application/api \
+  --log-stream-name i-0e4de893b42283cce \
+  --limit 10
+aws logs tail /aws/application/api --follow

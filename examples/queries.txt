@@ -1,0 +1,45 @@
+CloudWatch Logs Insights Queries
+=================================
+Log Group: /aws/application/api
+
+-- Find all request_received events (last 20)
+fields @timestamp, @message
+| filter @message like /request_received/
+| sort @timestamp desc
+| limit 20
+
+-- Find all order_created events
+fields @timestamp, @message
+| filter @message like /order_created/
+| sort @timestamp desc
+| limit 20
+
+-- Find all health_check events
+fields @timestamp, @message
+| filter @message like /health_check/
+| sort @timestamp desc
+| limit 20
+
+-- Track a specific request by correlation ID
+fields @timestamp, @message
+| filter @message like /YOUR-CORRELATION-ID/
+| sort @timestamp asc
+
+-- Count events by type (request_received, health_check, order_created)
+fields @message
+| filter @message like /request_received/ or @message like /health_check/ or @message like /order_created/
+| stats count(@message) by @message
+
+-- Calculate average order amount
+fields amount
+| filter event = "order_created"
+| stats avg(amount) as avg_order, count() as total_orders
+
+-- Count events by type (structured field)
+fields event
+| stats count() by event
+
+-- Find slow requests (requires duration_ms field)
+fields @timestamp, path, duration_ms
+| filter duration_ms > 1000
+| sort duration_ms desc

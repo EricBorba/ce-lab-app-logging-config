@@ -1,0 +1,22 @@
+Retention Policy Configuration
+==============================
+
+Log Group : /aws/application/api
+Retention  : 30 days
+
+Rationale
+---------
+30 days balances compliance requirements with cost. Most incidents are
+investigated within the first week, but a 30-day window gives enough
+buffer for post-mortems and audit trails without keeping data indefinitely.
+
+Command applied
+---------------
+aws logs put-retention-policy \
+  --log-group-name /aws/application/api \
+  --retention-in-days 30
+
+Verification
+------------
+aws logs describe-log-groups \
+  --log-group-name-prefix /aws/application/api
